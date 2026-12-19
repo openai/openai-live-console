@@ -4,6 +4,8 @@ A local voice console with a visible backend. Talk about a small fictional backp
 
 The application targets `gpt-live-1` and requires an API project with access to Live WebRTC, sideband attachment, and the configured Responses model. Model metadata access alone does not establish transport access. End-to-end compatibility with `gpt-live-1` still needs verification; this repository is not a public-release approval.
 
+**Voice model shutdown.** The [shutdown schedule](https://developers.openai.com/api/docs/deprecations#2026-12-01-gpt-live-1) lists June 1, 2027 for `gpt-live-1` and recommends `gpt-live-1.1`. Both delegation modes in this version use `gpt-live-1`. Setting `OPENAI_BACKEND_MODEL` changes only the Responses model. Before migrating the voice model, [check project access](https://developers.openai.com/api/docs/guides/rate-limits#model-availability) and [test audio and delegation](CONTRIBUTING.md#manual-verification). This console hasn't been verified with the replacement.
+
 ## Run locally
 
 Use Node **24.15.0** and npm. API usage is billed separately from ChatGPT.

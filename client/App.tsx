@@ -160,6 +160,20 @@ export function App() {
     <div className="preflight">
       <span>{config ? limitLabel(config.maxSessionSeconds) : 'Loading configuration…'}</span>
       <p>Audio is sent to OpenAI. API charges apply.</p>
+      {config?.model === 'gpt-live-1' && (
+        <p role="status">
+          <strong>gpt-live-1 is scheduled to shut down on June 1, 2027.</strong>
+          <br />
+          The listed replacement is gpt-live-1.1.{' '}
+          <a
+            href="https://developers.openai.com/api/docs/deprecations#migration-guidance"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Migration guide
+          </a>
+        </p>
+      )}
       <button className="text-button" onClick={() => details.current?.showModal()}>
         Data & permissions
       </button>
